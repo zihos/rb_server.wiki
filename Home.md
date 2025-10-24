@@ -1,0 +1,236 @@
+### AI model inference local server (@ jetson orin)
+
+- 촬영한 이미지를 서버로 전송 (**fastapi**)
+- 이미지를 받아서 yolo (object detection) + sam (inference segmentation) 진행
+- masked images 반환해서 QT프로그램으로 반환
+- 비동기로 이미지 AI model inference와 3D recon 동시에 진행
+    - 이미지 전송 ~ 마스킹 이미지 반환까지 걸리는 시간: 약 5430ms
+    - QT에서 3d reconstruction하는 시간: 약 1250ms
+    
+    → 모델 추론에 너무 시간이 많이 걸리는 문제 발생
+    
+- **TensorRT**: nvidia가 만든 deep learning inference optimization library
+    
+    <img width="814" height="438" alt="image 1" src="https://github.com/user-attachments/assets/f5c94b8b-1a26-4a08-aae7-e9e96d329d13" />
+
+    reference: [https://docs.ultralytics.com/integrations/tensorrt/](https://docs.ultralytics.com/integrations/tensorrt/)
+
+    - pytorch, tensorflow, onnx와 같은 학습 프레임워크에서 학습된 모델을 불러와서 gpu (특히 nvidia gpu) 상에 최대한 빠르게, 적은 메모로도 실행할 수 있도록 모델 포맷을 변환, **최적화해서** 실행할 수 있도록 해주는 엔진 (tensorrt  format으로 바꾸는 것을 engine build라고 함)
+        
+        [최적화 기법]
+        
+        - layer fusion: 여러 연산을 합쳐서 gpu메모리 접근 줄임
+        - precision calibration: fp32 → fp16, int8로 낮춰 속도 향상, 메모리 절약
+        - kernel auto-tuning: gpu 아키텍처에 맞는 최적 커널 자동 선택
+        - dynamic tensor memory: 실행 중 메모 재사용, 효율 극대화
+        
+        [실행]
+        
+        - tensorrt format으로 변환된 엔진은 cuda/cudnn 기반으로 gpu에 바로 올려서 초고속 추론 가능
+    - 장점
+        - 원래 fp32추론 대비 2~10 가속 가능
+        - 효율적이고, nvidia gpu친화적
+        - 다양한 학습 프레임워크 지원: 토치→ onnx → tnesorrt, tensorflow → tf-trt등
+    - 단점
+        - nvidia gpu전용임
+        - 모델 변환 과정에서 일부 연산은 지원 안함
+        - 학습 지원 안함. 다른 학습 프레임워크에서 무조건 학습까지 완료해야함. 추론 전용임
+
+- **onnx (open neural network exchange)**
+
+    <img width="814" height="622" alt="image 2" src="https://github.com/user-attachments/assets/fa8ecf02-e6c5-4486-9477-c94e0d8518bd" />
+
+    reference: [https://docs.ultralytics.com/integrations/onnx/#onnx-and-onnx-runtime](https://docs.ultralytics.com/integrations/onnx/#onnx-and-onnx-runtime)
+
+    <img width="814" height="373" alt="image 3" src="https://github.com/user-attachments/assets/89f85881-8b7e-4131-b791-406a5c507d63" />
+
+    reference: [https://docs.ultralytics.com/integrations/onnx/#onnx-and-onnx-runtime](https://docs.ultralytics.com/integrations/onnx/#onnx-and-onnx-runtime)
+
+    - onnx: 딥러닝 모델을 프레임워크에 구애받지 않고 학습하고 배포하기 위한 표준 모델 파일 형식 + 연산 규격(opset)
+    - 장점
+        - 이식성: 어느 학습 프레임워크에서 학습했던 같은 onnx그래프로 교환 가능
+        - 배포 용이성: onnx runtime, tensorrt, openvino, coreml등으로 쉽게 로드 및 최적화가 가능함
+        - 최적화 및 양자화: 그래프 최적화, fp16, int8등 하드웨어 맞춤 최적화 생태계가 넓음
+    - 구성 요소
+        - IR (intermediate representation): 노드(연산자) 그래프+tensor( shape, type)+상수(weight)
+        - opset버전: 연산자 사양의 버전. 학습 프레임워크와 런타임의 호환하는데 핵심 요소
+        - 도메인: 표준 연산자(ai.onnx)외 확장 연산자 도메인 가능 (커스텀 op)
+    - 단점
+        - opset불일치: export한 opset을 대상 runtime이 지원해야함
+            - onnx runtime은 engine 실행기임 → 백엔드 중 하나
+            - 주 용도는 배포. 학습 가능하긴하나… 굳이?
+            - ir version이랑 opset version은 서로 다른 개념임!!
+        - 최신/특수 연산은 변환 실패 → 모델 코드를 onnx친화적으로 수정하거나 custom op로 개조해야함
+        - 동적 shape: 설정 까다로움. 이거 잘 설정하지 않으면 성능 저하 및 빌드 실패로 이어질 수 있음
+        - 제어 흐름/후처리: 복잡한 파이썬 로직은 그래프화하기 어려움 → 전처리/후처리 분리 권장
+    
+
+### object detection and instance segmentation
+
+1. **object detection (pt → engine)**
+    1. yolov11
+    2. yolov8
+    
+    → real-time을 위한 object detection model중에는 yolo 만한게 없음…
+    
+    → ultralytics 커뮤니티 너무 좋고, model format변경하는것 등 라이브러리 함수들이 아주 잘돼있음.
+    
+    → yolo도 onnx export, engine build다 가능
+    
+    → sam과 다르게 onnx를 거치지 않고도 engine build 가 가능함
+    
+    → jetson orin에서 engine 빌드하면 안했을때랑 엄청 차이남. 특히 후처리 부분에서 엔진빌드하면 많이 줄어드는 것을 확인할 수 있었음. 근데 후처리 뿐만아니라 전반적으로 inference time이 잘 줄어든다.
+    
+    → roboflow로 무료로 annotation가능 (5000장까지 가능)
+    
+    - 처음에 caster block할때 평평한 곳에서 1층만 쌓은 데이터만 촬영해서 어노테이션 진행하고 학습했더니 2층짜리로 무더기로 있는 데이터에서는 inference 성능이 덜어져서 shear augmentation을 추가했더니 성능이 올라감
+    
+    **[pt 2 tensorrt]**
+    
+    - ultralytics로 export 하면 됨. 아주 쉬움
+        - `yolo export model=<model path> format=engine half=True dynamic=True imgsz=640`
+        - opset = 17
+        - inference test results
+            
+            
+            |  | **format** | **preprocess** | **inference** | **postprocess** |
+            | --- | --- | --- | --- | --- |
+            | yolov11.pt | pytorch | 8.5ms | 332.9ms | 196.9ms |
+            | **yolov11.engine** | tensorrt | **7.4ms** | **13.8ms** | **13.3ms** |
+2. **instance segmentation (pt → onnx → trt)**
+    1. **sam (https://github.com/facebookresearch/segment-anything)**
+        
+        
+        <img width="2412" height="300" alt="image 4" src="https://github.com/user-attachments/assets/57a4c65e-4c12-4107-8b44-d7d74bc27cc4" />
+        
+        1. fine-tuning 안됨. 할 필요도 없음. 왜냐면 메타에서 엄청난 대규모 데이터로 이미 잘 학습시켜놨기 때문에, **prompt (bbox, point, etc.)**만 잘 주면 됨 
+            
+            → 그래서 prompt로 bbox랑 point를 주려고 yolo를 학습함. 
+            
+            → segmentation이 필요한 object를 yolo로 학습시키고, yolo의 results에서 bbox및 center points를 추출해서 mask 추출
+            
+            <img width="725" height="581" alt="image 5" src="https://github.com/user-attachments/assets/4bb82bda-9111-4067-a26c-b93a42f39de7" />
+            
+            → center point 만 주는 것 보다 bbox를 같이 줄 때 mask가 좀 더 잘 됐음
+            
+        2. vit-h 이미지 인코더 기준으로 추론할때 vram 8기가 아슬아슬하게 가능
+        3. 이미지 인코더: vit-h, vit-l, vit-b
+        4. onnx format 지원 가능
+        5. image encoding에서 시간이 엄청 걸림. mask decoder나 prompt encoder는 오히려 얼마 안걸림
+        6. sam = image encoder + prompt mask decoder 인데 image encoder가 엄청 무겁고 오래걸림 & image encoder랑 prompt mask decoder를 분리해서 engine build하는게 나을지도
+        
+        - **image encoder embedding 은 원본 + prompt mask decoder (engine build)**
+            
+            ![image.png](093025%2027e84bb3b23f8091bbcde23d0287b6e2/image%206.png)
+            
+            → decoder만 engine build해서 성능은 괜찮지만, 역시나 image encoder때문에 엄청 오래걸림. 인텔 pc에서는 이정도는 아닌데 orin에서는 차이가 심함
+            
+        - **image encoder (engine build) + prompt mask decoder (engine build)**
+            
+            ![image.png](093025%2027e84bb3b23f8091bbcde23d0287b6e2/image%207.png)
+            
+            → 둘다 engine build했는데 성능이 엄청 안좋아짐. 추론 시간은 줄어들긴했는데 이게 engine build해서 줄어든건지 아니면 연산을 안해 줄어든건지는 알 수 없음. 아무래도 engine build하면서 모델 내부 네트워크나 computational graph가 깨지면서 encoding이 제대로 진행이 안돼서 계산량도 줄어들고 해서 시간도 줄어든듯
+            
+    2. **mobilesam**
+        1. finetuning: 공식 코드는 없고 비공식 코드만 있어서 얘로 fine-tuning해봤는데 튜닝 안하느니만 못함. 학습이 효과가 없음
+            
+            ![image.png](093025%2027e84bb3b23f8091bbcde23d0287b6e2/image%208.png)
+            
+        2. 성능도 별로
+        3. 메리트가 없음
+        - 다른 segmentation models
+            
+            detectron2, maskDINO (a100), BEiT3, Mask2Former 등등 있는데 얘네들 다 vram이 넘쳐서 안됨
+            
+            그래서 다른 segmentation models를 찾다가 fastsam모델 발견
+            
+            근데 yolo seg라는 모델도 있길래 얘를 해봤는데 너무 성능이 구림
+            
+        
+        ![image.png](093025%2027e84bb3b23f8091bbcde23d0287b6e2/image%209.png)
+        
+    3. **yolo seg fine-tuning**
+        
+        성능이 너무너무너무너무 안좋음;
+        
+        1. yolo8s-seg w/ augmentation
+            
+            
+            ![image.png](093025%2027e84bb3b23f8091bbcde23d0287b6e2/image%2010.png)
+            
+            ![image.png](093025%2027e84bb3b23f8091bbcde23d0287b6e2/image%2011.png)
+            
+        2. yolo8s-seg w/o augmentation’
+            
+            
+            ![image.png](093025%2027e84bb3b23f8091bbcde23d0287b6e2/image%2012.png)
+            
+            ![image.png](093025%2027e84bb3b23f8091bbcde23d0287b6e2/image%2013.png)
+            
+        3. yolo11s-seg w/ 150 images and augmentation
+            
+            
+            ![image.png](093025%2027e84bb3b23f8091bbcde23d0287b6e2/image%2014.png)
+            
+            ![image.png](093025%2027e84bb3b23f8091bbcde23d0287b6e2/image%2015.png)
+            
+        4. yolo11s-seg fine-tuning w/ 150 images (annotation: SAM으로 함)
+            
+            ![image.png](093025%2027e84bb3b23f8091bbcde23d0287b6e2/image%2016.png)
+            
+        5. yolo11s-seg w/ 50 images (manually annoatated) GPU mem: about 5GB
+            
+            
+            ![image.png](093025%2027e84bb3b23f8091bbcde23d0287b6e2/image%2017.png)
+            
+            ![image.png](093025%2027e84bb3b23f8091bbcde23d0287b6e2/image%2018.png)
+            
+    4. **fastsam (yolo-seg기반)**
+        
+        ![image.png](093025%2027e84bb3b23f8091bbcde23d0287b6e2/image%2019.png)
+        
+        서버 구현 하다가 시간이 너무 오래걸려서 시간 단축하려고 fastsam 테스트해봄
+        
+        1. bbox 프롬프트로 넣어주니까 잘 됨
+        
+        ![image.png](093025%2027e84bb3b23f8091bbcde23d0287b6e2/image%2020.png)
+        
+        ![image.png](093025%2027e84bb3b23f8091bbcde23d0287b6e2/image%2021.png)
+        
+        1. prompt 안준 경우 (segment everything)
+            
+            ![image.png](093025%2027e84bb3b23f8091bbcde23d0287b6e2/image%2022.png)
+            
+        2. object detection을 위해서 yolov11을 학습시켜서 앞단에 추가함
+        3. fastsam engine build 진행
+            
+            ![image.png](093025%2027e84bb3b23f8091bbcde23d0287b6e2/image%2023.png)
+            
+            → 기존에 Orin에서 거의 5초 걸리던 segmentation을 1초까지 줄임
+            
+            ![image.png](093025%2027e84bb3b23f8091bbcde23d0287b6e2/image%2024.png)
+            
+            → 이거는 1초 내로 완성됐는데 주사위 윗부분만 segmentation하는 경우와 정육면체 전체를 다 segmentation하는 경우가 섞여있어서 fine-tuning 해야할 필요가 있어보임
+            
+        4. fastsam fine-tuning code 사용해서 dice위에 top부분만 segmentation annotation 진행
+            1. fastsam pt → onnx → trtexec
+            2. fastsam_dice.trt파일로 engine build @ jetson orin (엔진 빌드에 약 1시간-1시간 반 정도 소요됨)
+            3. **inference (object detection + instance segmentation) exec. time: 458.60 ms**
+                
+                ![image.png](093025%2027e84bb3b23f8091bbcde23d0287b6e2/image%2025.png)
+                
+                1. yolov11.engine (object detection): 59.46 ms
+                2. fastsam.trt (instance segmentation)
+                    1. AIS (All instance segmentation): 266.02 ms
+                    2. PGS (Prompt guided segmentation): 78.09 ms
+            4. fastsam bbox남는 이슈
+                
+                ![image.png](093025%2027e84bb3b23f8091bbcde23d0287b6e2/image%2026.png)
+                
+                → 발생하는 이유: 학습 데이터의 exposure time이랑 inference input의 exposure time이 달라서, 나무 주사위랑 나무 쟁반의 질감이 비슷해서?
+                
+                → image post processing을 통해서 해결
+                
+                ![image.png](093025%2027e84bb3b23f8091bbcde23d0287b6e2/image%2027.png)
+                
+                → gamma correction이 exposure time 이랑 비슷한 후처리 효과

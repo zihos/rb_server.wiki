@@ -121,30 +121,28 @@
         
         - **image encoder embedding 은 원본 + prompt mask decoder (engine build)**
             
-            ![image.png](093025%2027e84bb3b23f8091bbcde23d0287b6e2/image%206.png)
+            <img width="730" height="589" alt="image 6" src="https://github.com/user-attachments/assets/3985359a-739c-482f-a1a9-272aafa7953c" />
             
             → decoder만 engine build해서 성능은 괜찮지만, 역시나 image encoder때문에 엄청 오래걸림. 인텔 pc에서는 이정도는 아닌데 orin에서는 차이가 심함
             
         - **image encoder (engine build) + prompt mask decoder (engine build)**
-            
-            ![image.png](093025%2027e84bb3b23f8091bbcde23d0287b6e2/image%207.png)
+
+            <img width="730" height="589" alt="image 7" src="https://github.com/user-attachments/assets/43a6db0f-9056-4718-b662-57d6b1687cc4" />
             
             → 둘다 engine build했는데 성능이 엄청 안좋아짐. 추론 시간은 줄어들긴했는데 이게 engine build해서 줄어든건지 아니면 연산을 안해 줄어든건지는 알 수 없음. 아무래도 engine build하면서 모델 내부 네트워크나 computational graph가 깨지면서 encoding이 제대로 진행이 안돼서 계산량도 줄어들고 해서 시간도 줄어든듯
             
     2. **mobilesam**
         1. finetuning: 공식 코드는 없고 비공식 코드만 있어서 얘로 fine-tuning해봤는데 튜닝 안하느니만 못함. 학습이 효과가 없음
             
-            ![image.png](093025%2027e84bb3b23f8091bbcde23d0287b6e2/image%208.png)
+            <img width="732" height="1023" alt="image 8" src="https://github.com/user-attachments/assets/a171d6b6-1aee-4351-bf52-7dc085a24e71" />
             
         2. 성능도 별로
         3. 메리트가 없음
-        - 다른 segmentation models
+            - 다른 segmentation models: detectron2, maskDINO (a100), BEiT3, Mask2Former 등등 있는데 얘네들 다 vram이 넘쳐서 안됨 (최소 24기가 필요)
             
-            detectron2, maskDINO (a100), BEiT3, Mask2Former 등등 있는데 얘네들 다 vram이 넘쳐서 안됨
+                그래서 다른 segmentation models를 찾다가 fastsam모델 발견
             
-            그래서 다른 segmentation models를 찾다가 fastsam모델 발견
-            
-            근데 yolo seg라는 모델도 있길래 얘를 해봤는데 너무 성능이 구림
+                근데 yolo seg라는 모델도 있길래 얘를 해봤는데 너무 성능이 구림
             
         
         ![image.png](093025%2027e84bb3b23f8091bbcde23d0287b6e2/image%209.png)

@@ -227,6 +227,7 @@
             <img width="80%" alt="image 24" src="https://github.com/user-attachments/assets/151d1865-70b5-4c85-9c13-00e868ba0f3e" />
             
             → 1초 내로 object detection & instance segmentation 완료하여 3d reconstruction과 비슷한 시간이 소요되도록 함 
+
             → 하지만 주사위 윗부분만 segmentation하는 경우와 정육면체 전체를 다 segmentation하는 경우가 섞여있어서 fine-tuning 해야할 필요가 있어서 이를 시도함
             
         5. fastsam fine-tuning code 사용해서 dice위에 top부분만 segmentation annotation 진행

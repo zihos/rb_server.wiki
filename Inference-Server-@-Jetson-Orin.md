@@ -143,7 +143,7 @@
 
             <img width="730" height="589" alt="image 7" src="https://github.com/user-attachments/assets/43a6db0f-9056-4718-b662-57d6b1687cc4" />
             
-            → 둘다 engine build했는데 상당한 성능 저하를 보임. 추론 시간은 줄어들긴했는데 줄어든 이유가 engine build해서 줄어든건지 아니면 연산을 안해 줄어든건지는 알 수 없음. 아무래도 engine build하면서 모델 내부 네트워크나 computational graph가 깨지면서 encoding이 제대로 진행이 안돼서 계산량도 줄어들고 inference도 제대로 안돼서 inference time도 살짝 줄어든 것으로 보임.
+            → 둘다 engine build했는데 상당한 성능 저하를 보임. 추론 시간은 줄어들긴했는데 engine build하면서 모델 내부 네트워크나 computational graph가 깨지면서 encoding이 제대로 진행이 안돼서 계산량도 줄어들고 inference도 제대로 안돼서 inference time도 살짝 줄어든 것으로 보임.
             
             → SAM을 engine build하여 tensorrt로 변경하는 것은 orin에서의 inference performance를 유지하면서 inference time을 줄이는데는 어렵다 판단하여 mobilesam 시도
             

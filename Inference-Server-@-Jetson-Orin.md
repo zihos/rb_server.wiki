@@ -252,6 +252,7 @@
                 → 더불어 fastsam은 다른 segmentation model들과 달리 bbox를 활용하여 segmentation을 진행하여 bbox주변 영역에 masking이 남는 이슈가 발생함.
                 
                 → image post processing을 통해서 object(foreground)와 background의 대비가 뚜렷하게 하여 해결
+                    - (1) 밝기 조절, (2) 밝기+대비 조절, (3) 감마 보정 시도
                 
                 <img width="886" height="954" alt="image 27" src="https://github.com/user-attachments/assets/29a37936-1979-4f8e-a9f1-1896c692054b" />
                 

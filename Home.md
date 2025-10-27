@@ -101,7 +101,7 @@
     1. **sam (https://github.com/facebookresearch/segment-anything)**
         
         
-        <img width="2412" height="300" alt="image 4" src="https://github.com/user-attachments/assets/57a4c65e-4c12-4107-8b44-d7d74bc27cc4" />
+        <img width="80%" alt="image 4" src="https://github.com/user-attachments/assets/57a4c65e-4c12-4107-8b44-d7d74bc27cc4" />
         
         1. fine-tuning 안됨. 할 필요도 없음. 왜냐면 메타에서 엄청난 대규모 데이터로 이미 잘 학습시켜놨기 때문에, **prompt (bbox, point, etc.)**만 잘 주면 됨 
             
@@ -145,77 +145,78 @@
                 근데 yolo seg라는 모델도 있길래 얘를 해봤는데 너무 성능이 구림
             
         
-        ![image.png](093025%2027e84bb3b23f8091bbcde23d0287b6e2/image%209.png)
+        <img width="732" height="1061" alt="image 9" src="https://github.com/user-attachments/assets/71b0e023-11f0-41e8-9ec8-3bcdac495623" />
+
         
     3. **yolo seg fine-tuning**
         
         성능이 너무너무너무너무 안좋음;
         
         1. yolo8s-seg w/ augmentation
+            <p align="center">
+                <img src="https://github.com/user-attachments/assets/12efe0ef-3037-454a-b0a4-3fcfb1c5086f" alt="image 10" width="49%">
+                <img src="https://github.com/user-attachments/assets/d9ce3ae5-67ea-4345-b12a-2def531cba53" alt="image 11" width="49%">
+            </p>
             
-            
-            ![image.png](093025%2027e84bb3b23f8091bbcde23d0287b6e2/image%2010.png)
-            
-            ![image.png](093025%2027e84bb3b23f8091bbcde23d0287b6e2/image%2011.png)
-            
-        2. yolo8s-seg w/o augmentation’
-            
-            
-            ![image.png](093025%2027e84bb3b23f8091bbcde23d0287b6e2/image%2012.png)
-            
-            ![image.png](093025%2027e84bb3b23f8091bbcde23d0287b6e2/image%2013.png)
+        2. yolo8s-seg w/o augmentation
+            <p align="center">
+                <img alt="image 12" src="https://github.com/user-attachments/assets/52d5c120-4c58-4ef6-8f92-ad9ac0f9d102" width="49%"/>
+                <img src="https://github.com/user-attachments/assets/2c30c339-1232-4101-a304-afabb3b27cc3" alt="image 13" width="49%">
+            </p>
+          
             
         3. yolo11s-seg w/ 150 images and augmentation
             
-            
-            ![image.png](093025%2027e84bb3b23f8091bbcde23d0287b6e2/image%2014.png)
-            
-            ![image.png](093025%2027e84bb3b23f8091bbcde23d0287b6e2/image%2015.png)
-            
+            <p align="center">
+                <img src="https://github.com/user-attachments/assets/e289dfff-9c86-4e2c-ba70-1d41d88514a3" alt="image 14" width="49%"/>
+                <img src="https://github.com/user-attachments/assets/dbce5bb3-feed-413f-bf1c-2f229b967b6e" alt="image 15" width="49%">
+            </p>
+                       
         4. yolo11s-seg fine-tuning w/ 150 images (annotation: SAM으로 함)
             
-            ![image.png](093025%2027e84bb3b23f8091bbcde23d0287b6e2/image%2016.png)
+            <img alt="image 16" src="https://github.com/user-attachments/assets/9251884a-b7ef-4ffd-b192-d3981e71fe41" width="49%"/>
             
         5. yolo11s-seg w/ 50 images (manually annoatated) GPU mem: about 5GB
-            
-            
-            ![image.png](093025%2027e84bb3b23f8091bbcde23d0287b6e2/image%2017.png)
-            
-            ![image.png](093025%2027e84bb3b23f8091bbcde23d0287b6e2/image%2018.png)
+
+            <p align="center">
+                <img src="https://github.com/user-attachments/assets/18acf9a7-84d5-4090-853c-f2f52f1263af" alt="image 17" width="49%"/>
+                <img src="https://github.com/user-attachments/assets/5822abf4-8270-4177-ad7d-5e29c9e9cf1f" alt="image 18" width="49%">
+            </p>
             
     4. **fastsam (yolo-seg기반)**
         
-        ![image.png](093025%2027e84bb3b23f8091bbcde23d0287b6e2/image%2019.png)
+        <img width="840" height="645" alt="image 19" src="https://github.com/user-attachments/assets/04f02569-400e-48aa-bc1f-f7be3282552c" />
         
-        서버 구현 하다가 시간이 너무 오래걸려서 시간 단축하려고 fastsam 테스트해봄
+        서버 구현시 inference time이 너무 오래걸려서 시간 단축하려고 fastsam 테스트해봄
         
         1. bbox 프롬프트로 넣어주니까 잘 됨
         
-        ![image.png](093025%2027e84bb3b23f8091bbcde23d0287b6e2/image%2020.png)
-        
-        ![image.png](093025%2027e84bb3b23f8091bbcde23d0287b6e2/image%2021.png)
-        
-        1. prompt 안준 경우 (segment everything)
+            <p align="center">
+                <img src="https://github.com/user-attachments/assets/fbc13059-1dc5-4a88-84f1-5d00c990f7f6" alt="image 20" width="49%"/>
+                <img src="https://github.com/user-attachments/assets/129117a8-3bea-4e6f-90f9-730c33a16fdf" alt="image 21" width="49%">
+            </p>
+
+        2. prompt 안준 경우 (segment everything)
             
-            ![image.png](093025%2027e84bb3b23f8091bbcde23d0287b6e2/image%2022.png)
+            <img width="80%" alt="image 22" src="https://github.com/user-attachments/assets/42235a3a-9605-40ab-a84f-4fb25e15b43c" />
             
-        2. object detection을 위해서 yolov11을 학습시켜서 앞단에 추가함
-        3. fastsam engine build 진행
+        3. object detection을 위해서 yolov11을 학습시켜서 앞단에 추가함
+        4. fastsam engine build 진행
             
-            ![image.png](093025%2027e84bb3b23f8091bbcde23d0287b6e2/image%2023.png)
+            <img width="730" height="659" alt="image 23" src="https://github.com/user-attachments/assets/6fd6fe1c-4f12-42ff-ba55-245cb672a341" />
             
             → 기존에 Orin에서 거의 5초 걸리던 segmentation을 1초까지 줄임
             
-            ![image.png](093025%2027e84bb3b23f8091bbcde23d0287b6e2/image%2024.png)
+            <img width="80%" alt="image 24" src="https://github.com/user-attachments/assets/151d1865-70b5-4c85-9c13-00e868ba0f3e" />
             
             → 이거는 1초 내로 완성됐는데 주사위 윗부분만 segmentation하는 경우와 정육면체 전체를 다 segmentation하는 경우가 섞여있어서 fine-tuning 해야할 필요가 있어보임
             
-        4. fastsam fine-tuning code 사용해서 dice위에 top부분만 segmentation annotation 진행
+        5. fastsam fine-tuning code 사용해서 dice위에 top부분만 segmentation annotation 진행
             1. fastsam pt → onnx → trtexec
             2. fastsam_dice.trt파일로 engine build @ jetson orin (엔진 빌드에 약 1시간-1시간 반 정도 소요됨)
             3. **inference (object detection + instance segmentation) exec. time: 458.60 ms**
                 
-                ![image.png](093025%2027e84bb3b23f8091bbcde23d0287b6e2/image%2025.png)
+                <img width="80%" alt="image 25" src="https://github.com/user-attachments/assets/0d629240-5d25-40d3-817c-2c4cb9a7f1bb" />
                 
                 1. yolov11.engine (object detection): 59.46 ms
                 2. fastsam.trt (instance segmentation)
@@ -223,12 +224,12 @@
                     2. PGS (Prompt guided segmentation): 78.09 ms
             4. fastsam bbox남는 이슈
                 
-                ![image.png](093025%2027e84bb3b23f8091bbcde23d0287b6e2/image%2026.png)
+                <img width="80%" alt="image 26" src="https://github.com/user-attachments/assets/fea5b0f8-f248-47b9-96ad-f81d3e472213" />
                 
                 → 발생하는 이유: 학습 데이터의 exposure time이랑 inference input의 exposure time이 달라서, 나무 주사위랑 나무 쟁반의 질감이 비슷해서?
                 
                 → image post processing을 통해서 해결
                 
-                ![image.png](093025%2027e84bb3b23f8091bbcde23d0287b6e2/image%2027.png)
+                <img width="886" height="954" alt="image 27" src="https://github.com/user-attachments/assets/29a37936-1979-4f8e-a9f1-1896c692054b" />
                 
                 → gamma correction이 exposure time 이랑 비슷한 후처리 효과

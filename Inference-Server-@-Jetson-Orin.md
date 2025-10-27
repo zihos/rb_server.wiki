@@ -155,7 +155,7 @@
         2. 성능도 별로
         3. 메리트가 없음
         
-        - 다른 segmentation models: detectron2, maskDINO (a100), BEiT3, Mask2Former 등등: 다 vram이 넘쳐서 안됨 (최소 24기가 필요)
+        - 다른 segmentation models: detectron2, maskDINO (a100), BEiT3, Mask2Former 등의 모델을은 다 vram이 넘쳐서 실행 불가 (최소 24기가 필요)
             
             그래서 다른 segmentation models를 찾다가 fastsam모델 발견하여 시도함.
             

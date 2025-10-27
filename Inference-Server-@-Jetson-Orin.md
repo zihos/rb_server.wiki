@@ -200,7 +200,7 @@
                 <img src="https://github.com/user-attachments/assets/5822abf4-8270-4177-ad7d-5e29c9e9cf1f" alt="image 18" width="49%">
             </p>
             
-    4. **fastsam (yolo-seg기반): 최종 선택된 모델**
+    4. **fastsam (yolo-seg기반): 최종 선택된 모델 [https://github.com/CASIA-IVA-Lab/FastSAM?tab=readme-ov-file](https://github.com/CASIA-IVA-Lab/FastSAM?tab=readme-ov-file)**
         
         <img width="840" height="645" alt="image 19" src="https://github.com/user-attachments/assets/04f02569-400e-48aa-bc1f-f7be3282552c" />
         

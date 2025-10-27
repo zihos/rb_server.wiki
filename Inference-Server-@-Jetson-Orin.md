@@ -80,7 +80,7 @@
     
     → real-time을 위한 object detection model중에는 yolo 만한게 없음…
     
-    → ultralytics: model training, inference, integration, model format 변경하는것 등 라이브러리 함수들이 아주 잘 돼있음.
+    → [ultralytics](https://docs.ultralytics.com/): model training, inference, integration, model format 변경하는것 등 라이브러리 함수들이 아주 잘 돼있음.
     
     → yolo도 onnx export, engine build 둘 다 가능
     

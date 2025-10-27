@@ -5,7 +5,7 @@
 - **POST /image**
     - 촬영한 이미지를 서버로 전송 (**fastapi**)
     - 이미지를 받아서 **yolo (object detection)** + **sam (inference segmentation)** 진행
-- **GET /masks **
+- **GET /masks**
     - masked images 반환해서 QT프로그램으로 반환
 - 비동기로 이미지 AI model inference와 3D recon 동시에 진행
     - 이미지 전송 ~ 마스킹 이미지 반환까지 걸리는 시간: 약 5430ms

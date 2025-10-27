@@ -1,7 +1,7 @@
 ### AI model inference local server (@ jetson orin)
 
 - 촬영한 이미지를 서버로 전송 (**fastapi**)
-- 이미지를 받아서 yolo (object detection) + sam (inference segmentation) 진행
+- 이미지를 받아서 **yolo (object detection)** + **sam (inference segmentation)** 진행
 - masked images 반환해서 QT프로그램으로 반환
 - 비동기로 이미지 AI model inference와 3D recon 동시에 진행
     - 이미지 전송 ~ 마스킹 이미지 반환까지 걸리는 시간: 약 5430ms
@@ -16,6 +16,8 @@
     reference: [https://docs.ultralytics.com/integrations/tensorrt/](https://docs.ultralytics.com/integrations/tensorrt/)
 
     - pytorch, tensorflow, onnx와 같은 학습 프레임워크에서 학습된 모델을 불러와서 gpu (특히 nvidia gpu) 상에 최대한 빠르게, 적은 메모로도 실행할 수 있도록 모델 포맷을 변환, **최적화해서** 실행할 수 있도록 해주는 엔진 (tensorrt  format으로 바꾸는 것을 engine build라고 함)
+
+    - 한 번 build된 engine, tensorrt 포맷의 모델은 build한 device에서만 활용 가능. 다른 device에서 추론시 해당 device에서 다시 rebuild해야함.
         
         [최적화 기법]
         

@@ -11,7 +11,9 @@
     - 이미지 전송 ~ 마스킹 이미지 반환까지 걸리는 시간: 약 5430ms
     - QT에서 3d reconstruction하는 시간: 약 1250ms
     
-    → 모델 추론에 너무 시간이 많이 걸리는 문제 발생 → model optimization 적용 (e.g., TensorRT)
+    → 모델 추론시간이 3d reconstruction에비해 너무 시간이 많이 걸리는 문제 발생 
+    
+    → [해결방법] model optimization 적용 (e.g., TensorRT)
     
 - **TensorRT**: nvidia가 만든 deep learning inference optimization library
     

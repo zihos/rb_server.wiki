@@ -206,7 +206,7 @@
         
         Orin에서 모델 inference 서버 구현시 inference time이 너무 오래걸려서 추론 성능은 유지한 채 추론 시간을 단축하기위해 fastsam 테스트 진행
         
-        1. bbox 프롬프트로 넣어주니까 잘 됨
+        1. bbox를 prompt로 넣어준 경우
         
             <p align="center">
                 <img src="https://github.com/user-attachments/assets/fbc13059-1dc5-4a88-84f1-5d00c990f7f6" alt="image 20" width="49%"/>

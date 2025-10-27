@@ -1,6 +1,7 @@
 ### AI model inference local server (@ jetson orin)
 
-<img width="871" height="554" alt="image" src="https://github.com/user-attachments/assets/1dcc5c4e-a245-4fa9-873d-aad7c1d534a9" />
+<img width="871" height="554" alt="image" src="https://github.com/user-attachments/assets/d39ee949-9932-492e-bc4e-1edae1cdc03a" />
+
 
 - **POST /image**
     - 촬영한 이미지를 서버로 전송 (**fastapi**)

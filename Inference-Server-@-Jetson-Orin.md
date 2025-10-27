@@ -243,7 +243,9 @@
                 
                 <img width="80%" alt="image 26" src="https://github.com/user-attachments/assets/fea5b0f8-f248-47b9-96ad-f81d3e472213" />
                 
-                → 발생하는 이유: 학습 데이터의 exposure time이랑 inference input의 exposure time이 다르고 나무 주사위랑 나무 쟁반의 질감이 비슷해서 연결되어 segmentation됨. 더불어 fastsam은 다른 segmentation model들과 달리 bbox를 활용하여 segmentation을 진행하여 bbox주변 영역에 masking이 남는 이슈가 발생함.
+                → 발생하는 이유: 학습 데이터의 exposure time이랑 inference input의 exposure time이 다르고 나무 주사위랑 나무 쟁반의 질감이 비슷해서 연결되어 segmentation됨. 
+
+                → 더불어 fastsam은 다른 segmentation model들과 달리 bbox를 활용하여 segmentation을 진행하여 bbox주변 영역에 masking이 남는 이슈가 발생함.
                 
                 → image post processing을 통해서 object(foreground)와 background의 대비가 뚜렷하게 하여 해결
                 

@@ -1,5 +1,7 @@
 ### AI model inference local server (@ jetson orin)
 
+<img width="871" height="554" alt="image" src="https://github.com/user-attachments/assets/1dcc5c4e-a245-4fa9-873d-aad7c1d534a9" />
+
 - 촬영한 이미지를 서버로 전송 (**fastapi**)
 - 이미지를 받아서 **yolo (object detection)** + **sam (inference segmentation)** 진행
 - masked images 반환해서 QT프로그램으로 반환

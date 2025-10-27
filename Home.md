@@ -37,12 +37,10 @@
         - 학습 지원 안함. 다른 학습 프레임워크에서 무조건 학습까지 완료해야함. 추론 전용임
 
 - **onnx (open neural network exchange)**
-
-    <img width="814" height="622" alt="image 2" src="https://github.com/user-attachments/assets/fa8ecf02-e6c5-4486-9477-c94e0d8518bd" />
-
-    reference: [https://docs.ultralytics.com/integrations/onnx/#onnx-and-onnx-runtime](https://docs.ultralytics.com/integrations/onnx/#onnx-and-onnx-runtime)
-
-    <img width="814" height="373" alt="image 3" src="https://github.com/user-attachments/assets/89f85881-8b7e-4131-b791-406a5c507d63" />
+    <p align="center">
+        <img src="https://github.com/user-attachments/assets/fa8ecf02-e6c5-4486-9477-c94e0d8518bd" alt="image 2" width="49%"/>
+        <img src="https://github.com/user-attachments/assets/89f85881-8b7e-4131-b791-406a5c507d63" alt="image 3" width="49%">
+    </p>
 
     reference: [https://docs.ultralytics.com/integrations/onnx/#onnx-and-onnx-runtime](https://docs.ultralytics.com/integrations/onnx/#onnx-and-onnx-runtime)
 

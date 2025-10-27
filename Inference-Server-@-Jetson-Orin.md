@@ -147,7 +147,7 @@
             
             → SAM을 engine build하여 tensorrt로 변경하는 것은 orin에서의 inference performance를 유지하면서 inference time을 줄이는데는 어렵다 판단하여 mobilesam 시도
             
-    2. **mobilesam [https://github.com/ChaoningZhang/MobileSAM](https://github.com/ChaoningZhang/MobileSAM)**
+    2. **mobilesam [(https://github.com/ChaoningZhang/MobileSAM)](https://github.com/ChaoningZhang/MobileSAM)**
         1. finetuning: 공식 코드는 없고 비공식 코드만 있어서 비공식 코드를 활용하여 fine-tuning진행하였으나, 학습이 효과가 없음. 성능은 더 악화됨.
             
             <img width="732" height="1023" alt="image 8" src="https://github.com/user-attachments/assets/a171d6b6-1aee-4351-bf52-7dc085a24e71" />
@@ -200,7 +200,7 @@
                 <img src="https://github.com/user-attachments/assets/5822abf4-8270-4177-ad7d-5e29c9e9cf1f" alt="image 18" width="49%">
             </p>
             
-    4. **fastsam (yolo-seg기반): 최종 선택된 모델 [https://github.com/CASIA-IVA-Lab/FastSAM?tab=readme-ov-file](https://github.com/CASIA-IVA-Lab/FastSAM?tab=readme-ov-file)**
+    4. **fastsam (yolo-seg기반): 최종 선택된 모델 [(https://github.com/CASIA-IVA-Lab/FastSAM?tab=readme-ov-file)](https://github.com/CASIA-IVA-Lab/FastSAM?tab=readme-ov-file)**
         
         <img width="840" height="645" alt="image 19" src="https://github.com/user-attachments/assets/04f02569-400e-48aa-bc1f-f7be3282552c" />
         
@@ -219,6 +219,8 @@
             
         3. detection하고자 하는 object만 prompt로 넘겨주기 위해, yolov11을 학습시켜서 앞단에 추가함 
         4. fastsam engine build 진행
+
+           Refer from [(https://github.com/ChuRuaNh0/FastSam_Awsome_TensorRT)](https://github.com/ChuRuaNh0/FastSam_Awsome_TensorRT)
             
             <img width="730" height="659" alt="image 23" src="https://github.com/user-attachments/assets/6fd6fe1c-4f12-42ff-ba55-245cb672a341" />
             

@@ -147,7 +147,7 @@
             
             → SAM을 engine build하여 tensorrt로 변경하는 것은 orin에서의 inference performance를 유지하면서 inference time을 줄이는데는 어렵다 판단하여 mobilesam 시도
             
-    2. **mobilesam [(https://github.com/ChaoningZhang/MobileSAM)](https://github.com/ChaoningZhang/MobileSAM)**
+    2. **mobilesam ([https://github.com/ChaoningZhang/MobileSAM](https://github.com/ChaoningZhang/MobileSAM))**
         1. finetuning: 공식 코드는 없고 비공식 코드만 있어서 비공식 코드를 활용하여 fine-tuning진행하였으나, 학습이 효과가 없음. 성능은 더 악화됨.
             
             <img width="732" height="1023" alt="image 8" src="https://github.com/user-attachments/assets/a171d6b6-1aee-4351-bf52-7dc085a24e71" />
